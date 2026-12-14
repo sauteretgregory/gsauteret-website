@@ -10,4 +10,4 @@ if(guide) { messageInput.defaultValue=guide.slice(0,5000); }
 // Le sujet et le message sont de vraies valeurs éditables, envoyées avec le formulaire.
 
 contactForm.addEventListener('submit',async(e)=>{e.preventDefault();ok.hidden=true;ko.hidden=true;sendBtn.disabled=true;sendBtn.textContent='Envoi en cours…';try{const response=await fetch(contactForm.action,{method:'POST',body:new FormData(contactForm),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Envoi refusé');contactForm.reset();subjectInput.value='';messageInput.value='';ok.hidden=false;}catch(_){ko.hidden=false;}finally{sendBtn.disabled=false;sendBtn.textContent='Envoyer mon message ↗';}});
-</script></body></html>
+</script><script data-goatcounter="https://gsauteret.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
