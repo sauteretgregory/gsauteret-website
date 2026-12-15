@@ -95,9 +95,9 @@
 .stage{display:block;min-height:0;overflow:visible}.slide{position:relative;display:none;opacity:1;transform:none;pointer-events:auto}.slide.active{display:grid;min-height:320px} @media(max-width:760px){.slide.active{min-height:0}.quote{font-size:20px}}
 </style>
 <link rel="stylesheet" href="site.css">
-<link rel="canonical" href="https://gsauteret.com/references.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Grégory Sauteret"><meta property="og:title" content="Références — Grégory Sauteret"><meta property="og:description" content="Références professionnelles de Grégory Sauteret — extraits anonymisés de recommandations LinkedIn."><meta property="og:url" content="https://gsauteret.com/references.html"><meta property="og:image" content="https://gsauteret.com/og-image.png"><meta name="twitter:card" content="summary_large_image"></head>
+<link rel="canonical" href="https://gsauteret.com/references.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Grégory Sauteret"><meta property="og:title" content="Références — Grégory Sauteret"><meta property="og:description" content="Références professionnelles de Grégory Sauteret — extraits anonymisés de recommandations LinkedIn."><meta property="og:url" content="https://gsauteret.com/references.html"><meta property="og:image" content="https://gsauteret.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><style>.skip{position:absolute;left:12px;top:-100px;padding:12px;background:#fff;color:#112e53;z-index:1000;border-radius:6px}.skip:focus{top:12px}</style></head>
 
-<body>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
   <nav class="site-nav" aria-label="Navigation principale"><a class="identity" href="index.html">GS<span>.</span> <span class="identity-name">Grégory Sauteret</span></a><div class="nav-links"><a href="index.html">Accueil</a><a href="references.html" aria-current="page">Références</a><a href="index.html#engagement">Engagement</a><a href="contact.html">Contact</a><a href="questionnaire.html">Étude de marché</a><a href="https://www.linkedin.com/in/gsauteret/" target="_blank" rel="noopener">LinkedIn ↗</a></div></nav>
 
   <header>
@@ -105,7 +105,7 @@
     <p>Extraits anonymisés de recommandations publiques LinkedIn, présentés sous forme de diaporama pour une lecture fluide.</p>
   </header>
 
-  <main>
+  <main id="contenu">
     <section class="intro">
       <h2>Une lecture prudente et respectueuse</h2>
       <p>Les recommandations ci-dessous proviennent de retours publiés sur LinkedIn. Par souci de sobriété et de respect des données personnelles, les identités sont abrégées et certains éléments ont été légèrement condensés, sans modifier le sens des messages.</p>
@@ -210,8 +210,7 @@
       return Math.min(16000, Math.max(6500, ms));
     }
 
-    function updateDots(){
-      dotsBox.innerHTML = '';
+    function updateDots(){ const hadFocus = dotsBox.contains(document.activeElement); dotsBox.innerHTML = '';
       activeSlides.forEach((_, k)=>{
         const b = document.createElement('button');
         b.className = 'dot' + (k===index ? ' active' : '');
@@ -219,14 +218,13 @@
         b.setAttribute('aria-label', `Aller à la référence ${k+1}`);
         b.addEventListener('click', (e)=>{ e.stopPropagation(); show(k); play(); });
         dotsBox.appendChild(b);
-      });
+      }); if(hadFocus){ const a = dotsBox.querySelector('.dot.active'); if(a) a.focus(); }
     }
 
     function show(n){
       if(activeSlides.length === 0) return;
       index = (n + activeSlides.length) % activeSlides.length;
-      allSlides.forEach(slide=>slide.classList.remove('active'));
-      activeSlides[index].classList.add('active');
+      allSlides.forEach(slide=>{ const on = slide === activeSlides[index]; slide.classList.toggle('active', on); slide.setAttribute('aria-hidden', on ? 'false' : 'true'); slide.inert = !on; });
       counter.textContent = `Référence ${index + 1} / ${activeSlides.length}`;
       updateDots();
 
